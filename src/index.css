@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ks-50: #eef4ff;
+  --color-ks-100: #dbe7ff;
+  --color-ks-200: #b9cdff;
+  --color-ks-300: #8badff;
+  --color-ks-400: #5183f4;
+  --color-ks-500: #1c5ada;
+  --color-ks-600: #1654c9;
+  --color-ks-700: #1243a3;
+  --color-ks-800: #103a84;
+  --color-ks-900: #0c2c63;
+
+  --color-navy-800: #0a2452;
+  --color-navy-900: #071b3f;
+  --color-navy-950: #04122d;
+
+  --color-ink-900: #0e1a33;
+  --color-ink-700: #33405a;
+  --color-ink-500: #64748b;
+  --color-ink-300: #a3adbd;
+
+  --color-mist-50: #f6f8fb;
+  --color-mist-100: #eef2f7;
+  --color-mist-200: #e1e7ef;
+
+  --font-serif: "Times New Roman", Times, "Liberation Serif", Tinos, Georgia, serif;
+  --font-sans: Inter, "Segoe UI", "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+
+  --shadow-card: 0 1px 2px rgba(14, 26, 51, 0.04), 0 12px 32px -18px rgba(14, 26, 51, 0.22);
+  --shadow-float: 0 22px 44px -20px rgba(14, 26, 51, 0.32);
+  --shadow-button: 0 10px 24px -12px rgba(22, 84, 201, 0.75);
+
+  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.5s ease-out both;
+  --animate-fade-in: fade-in 0.25s ease-out both;
+
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5);
+    }
+    60% {
+      box-shadow: 0 0 0 7px rgba(34, 197, 94, 0);
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: #0e1a33;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #1654c9;
+  color: #ffffff;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c3cddd transparent;
+}
+*::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #c3cddd;
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
